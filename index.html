@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koemi - Discord AI Bot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="overlay"></div>
+    
+    <!-- Entry Screen -->
+    <div class="entry-screen" id="entryScreen">
+        <div class="animated-bg">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+            <div class="noise-overlay"></div>
+            <svg class="entry-patterns" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <filter id="entry-glow">
+                        <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                <g class="pattern-group">
+                    <circle cx="150" cy="100" r="40" fill="none" stroke="#ff69b4" stroke-width="2" opacity="0.4" filter="url(#entry-glow)"/>
+                    <circle cx="1050" cy="700" r="60" fill="none" stroke="#a855f7" stroke-width="2" opacity="0.3" filter="url(#entry-glow)"/>
+                    <circle cx="600" cy="400" r="100" fill="none" stroke="#06b6d4" stroke-width="1.5" opacity="0.25" filter="url(#entry-glow)"/>
+                </g>
+            </svg>
+        </div>
+        
+        <div class="entry-content">
+            <div class="entry-text">
+                <h2 id="mainBtn"><span class="letter">p</span><span class="letter">r</span><span class="letter">e</span><span class="letter">s</span><span class="letter">s</span></h2>
+            </div>
+        </div>
+        
+        <audio id="audioPlayer" loop playsinline>
+            <source src="audio.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container" id="mainContent">
+        <!-- Nanobutton Grid -->
+        <div class="nanobutton-grid" id="nanobuttonGrid"></div>
+        
+        <!-- Hero Section with Circular Avatar -->
+        <div class="linktree-hero">
+            <!-- Corner Brackets -->
+            <div class="corner-bracket corner-tl"></div>
+            <div class="corner-bracket corner-tr"></div>
+            <div class="corner-bracket corner-bl"></div>
+            <div class="corner-bracket corner-br"></div>
+            
+            <!-- Profile Content -->
+            <div class="hero-profile">
+                <!-- Scattered Cat Decorations -->
+                <div class="cat-scatter">
+                    <span class="cat-deco">🐾</span>
+                    <span class="cat-deco">🐱</span>
+                    <span class="cat-deco">🐾</span>
+                    <span class="cat-deco">😺</span>
+                    <span class="cat-deco">🐾</span>
+                    <span class="cat-deco">😸</span>
+                    <span class="cat-deco">🐾</span>
+                    <span class="cat-deco">😻</span>
+                    <span class="cat-deco">🐾</span>
+                    <span class="cat-deco">😼</span>
+                </div>
+                
+                <!-- Decorative Cat Blocks Top -->
+                <div class="cat-blocks-top">
+                    <span class="cat-block">🐱</span>
+                    <span class="cat-block">😺</span>
+                    <span class="cat-block">🐱</span>
+                </div>
+                
+                <!-- Large Circular Avatar -->
+                <div class="avatar-wrapper">
+                    <div class="avatar-badge">
+                        <div class="avatar-circle-large" id="avatarCircle" style="background-image: url('avatar.gif');">
+                        </div>
+                    </div>
+                    <div class="avatar-glow-1"></div>
+                    <div class="avatar-glow-2"></div>
+                    <input type="file" id="avatarUpload" accept="image/gif,image/jpeg,image/png,image/webp" style="display: none;">
+                    <button class="avatar-upload-btn" id="uploadBtn" title="Click to upload your profile picture">
+                        📸
+                    </button>
+                    <div class="time-display" id="timeDisplay">0:00</div>
+                </div>
+                
+                <h1 class="title">Koemi</h1>
+                <p class="bio">18 • girl • Blub</p>
+                <p class="tagline">Hi bestie!✨</p>
+                
+                <a href="https://discord.com/oauth2/authorize?client_id=1270311833068113962&permissions=8&scope=bot%20applications.commands" class="btn btn-primary" target="_blank">
+                    <svg class="discord-icon" viewBox="0 0 127.14 96.36" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="currentColor" d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83,97.68,97.68,0,0,0-29.11,0A72.37,72.37,0,0,0,45.64,0a105.89,105.89,0,0,0-26.25,8.09Q2.93,37.7,0,59.57A105.73,105.73,0,0,0,32.71,89.89a77.80,77.80,0,0,0,7.53-5.47,68.05,68.05,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.06,68.06,0,0,1-10.87,5.22,76.63,76.63,0,0,0,7.56,5.44,105.38,105.38,0,0,0,32.74-30.3Q127.14,35.93,124.79,8.07ZM42.45,73.12c-5.3,0-9.65-4.85-9.65-10.76s4.35-10.76,9.65-10.76c5.39,0,9.78,4.85,9.65,10.76S47.84,73.12,42.45,73.12Zm42.24,0c-5.3,0-9.65-4.85-9.65-10.76s4.35-10.76,9.65-10.76c5.39,0,9.78,4.85,9.65,10.76S90.07,73.12,84.69,73.12Z"/>
+                    </svg>
+                    MOEW
+                </a>
+                
+                <!-- Decorative Cat Blocks Bottom -->
+                <div class="cat-blocks-bottom">
+                    <span class="cat-block">😸</span>
+                    <span class="cat-block">😻</span>
+                    <span class="cat-block">😸</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
